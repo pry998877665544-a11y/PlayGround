@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#171625">
+  <title>LOW SUN — The Long Shadow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Low Sun: The Long Shadow platform game">
+    <canvas id="game" aria-label="Platform game canvas"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Low Sun home"><span class="sun-mark"></span><span>LOW SUN <i>3.0</i></span></a>
+      <div class="level-label"><span class="chapter">FIELD NOTE 07</span><span>THE LONG SHADOW</span></div>
+      <button class="sound-button" id="soundBtn" aria-label="Toggle sound">SOUND <span>OFF</span></button>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="hud-left"><div class="distance-label">DISTANCE TO THE LAST LIGHT</div><div class="distance-track"><div class="distance-progress" id="progress"></div><span class="distance-dot"></span></div></div>
+      <div class="pulse-meter"><div class="meter-heading"><span>SHADE PULSE</span><span id="pulseState">READY</span></div><div class="meter-track"><div id="pulseFill"></div></div></div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+    <section class="overlay" id="intro">
+      <div class="intro-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A NEW EXPEDITION · 01 / 01</div>
+        <h1>The long<br><em>shadow.</em></h1>
+        <p class="intro-copy">The sun is sinking. The old road has vanished.<br>Borrow the dark to find your way home.</p>
+        <div class="intro-rule"></div>
+        <div class="briefing"><span class="brief-icon">◒</span><span><b>NEW MECHANIC</b><br>Shade Pulse makes temporary bridges<br>from the sunspires' long shadows.</span></div>
+        <button class="start-button" id="startBtn">BEGIN THE CROSSING <span>↗</span></button>
+        <div class="controls-hint"><kbd>A</kbd><kbd>D</kbd> move <i>·</i> <kbd>SPACE</kbd> jump <i>·</i> <kbd>E</kbd> shade pulse</div>
+      </div>
+      <div class="edition">LOW SUN / FIELD EXPERIMENTS <span>—</span> SOL 88</div>
+    </section>
+    <section class="overlay end-overlay hidden" id="ending">
+      <div class="end-card"><div class="eyebrow"><span class="eyebrow-line"></span> FIELD NOTE COMPLETE</div><h2>Made it<br><em>before dark.</em></h2><p id="endStats">The last light is yours.</p><button class="start-button" id="againBtn">WALK IT AGAIN <span>↗</span></button></div>
+    </section>
+    <div class="touch-controls" id="touchControls" aria-label="Touch controls">
+      <div class="touch-move"><button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button></div>
+      <div class="touch-actions"><button data-key="pulse" aria-label="Shade pulse">◒</button><button data-key="jump" aria-label="Jump">↑</button></div>
+    </div>
+    <footer class="bottomline"><span>WALK SOFTLY. WATCH THE LIGHT.</span><span>NO. 07 <b>///</b> WESTERN BASIN</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
