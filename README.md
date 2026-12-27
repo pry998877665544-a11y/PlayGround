@@ -1,18 +1,49 @@
-# PlayGround
+# Wildhaven — The Shard Isles
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A lightweight, mobile-friendly Three.js survival prototype. It includes procedural island terrain, gathering, creature befriending, combat, crafting, inventory, save/load, touch controls, menus, and settings.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Run in a browser
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/pry998877665544-a11y/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/pry998877665544-a11y/PlayGround)
+```bash
+python3 -m http.server 4173
+```
 
-- 🎮 [Open the project](https://go.ondev.store/pry998877665544-a11y/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/pry998877665544-a11y/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/pry998877665544-a11y/PlayGround).
-- 🛠️ [Check build runs](https://github.com/pry998877665544-a11y/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/pry998877665544-a11y/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/pry998877665544-a11y).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+Open `http://localhost:4173`.
+
+## Controls
+
+- **Desktop:** WASD move, Shift sprint, Space jump, E interact, mouse-drag camera, Escape pause.
+- **Mobile:** left joystick moves, drag the scene to look, and use the right-side action buttons.
+
+## Android APK (Cordova)
+
+From the project directory:
+
+```bash
+npm install -g cordova
+cordova create wildhaven-app com.example.wildhaven "Wildhaven"
+cd wildhaven-app
+cordova platform add android
+```
+
+Copy this project's `index.html`, `styles.css`, `game.js`, and assets into `wildhaven-app/www/` (replace the generated folder contents). Ensure Android cleartext and internet access are allowed if the app loads Three.js from CDN; for reliable builds, package `three.module.js` locally and update the import map.
+
+Then build:
+
+```bash
+cordova build android
+# Debug APK:
+cordova build android --debug
+```
+
+The APK is generated under:
+
+```text
+wildhaven-app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+For a release APK, configure an Android keystore and use Android Studio or Cordova release signing. Keep this project at a 1280×720 or 16:9 minimum target for touch controls, and test WebGL support on the target device.
+
+## Saving
+
+Progress is stored in browser `localStorage` under `wildhaven-save`. Use the save button or a safe-exit event to persist the current expedition.

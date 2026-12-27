@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#111c1d">
+  <title>Wildhaven — The Shard Isles</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Wildhaven island game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildhaven home"><span class="brand-mark">✳</span><span>WILDHAVEN<small>THE SHARD ISLES</small></span></a>
+      <div class="world-status"><span class="live-dot"></span><span id="weather-label">CLEAR SKIES</span><i></i><span id="clock-label">DAY 01 · 08:20</span></div>
+      <div class="top-actions"><button class="icon-btn" id="map-btn" title="Island map">⌖</button><button class="icon-btn" id="save-btn" title="Save game">▣</button><button class="icon-btn" id="menu-btn" title="Menu">☰</button></div>
+    </header>
+    <section class="hud-left">
+      <div class="player-card"><div class="avatar">✦</div><div><strong>WAYFARER</strong><small>Island explorer <span id="level">LV 01</span></small></div><button class="dots">···</button></div>
+      <div class="vitals">
+        <div class="vital"><span class="vital-icon heart">♥</span><div class="vital-info"><div><span>HEALTH</span><b id="health-text">100 / 100</b></div><div class="meter"><i id="health-bar" class="health-fill"></i></div></div></div>
+        <div class="vital"><span class="vital-icon food">◉</span><div class="vital-info"><div><span>HUNGER</span><b id="hunger-text">86%</b></div><div class="meter"><i id="hunger-bar" class="hunger-fill"></i></div></div></div>
+        <div class="vital"><span class="vital-icon water">◆</span><div class="vital-info"><div><span>THIRST</span><b id="thirst-text">92%</b></div><div class="meter"><i id="thirst-bar" class="thirst-fill"></i></div></div></div>
+        <div class="vital stamina-vital"><span class="vital-icon bolt">ϟ</span><div class="vital-info"><div><span>STAMINA</span><b id="stamina-text">100%</b></div><div class="meter"><i id="stamina-bar" class="stamina-fill"></i></div></div></div>
+      </div>
+      <div class="companion-card"><div class="companion-orb" id="companion-orb">✧</div><div class="companion-info"><small>TRAVEL COMPANION</small><strong id="companion-name">No companion</strong><span id="companion-status">Find a wild spirit</span></div><button id="companion-btn" class="round-action" title="Call companion">⌁</button></div>
+    </section>
+    <section class="quest-card"><div class="quest-kicker"><span>✦</span> FIRST STEPS <span class="quest-line"></span><span>01 / 04</span></div><strong id="quest-title">A place to begin</strong><p id="quest-copy">Gather 3 driftwood and befriend a creature to make this island your own.</p><div class="quest-progress"><i id="quest-bar"></i></div><small id="quest-count">DRIFTWOOD <b>0 / 3</b></small></section>
+    <div class="area-label"><span class="area-line"></span><div><small>YOU ARE EXPLORING</small><strong id="area-name">THE SUNWARD SHORE</strong></div><span class="area-line"></span></div>
+    <section class="toast" id="toast" aria-live="polite"></section>
+    <section class="interaction" id="interaction"><span class="keycap">E</span><span id="interaction-text">Gather driftwood</span></section>
+    <div class="bottom-left"><div class="resource-chip"><span class="wood-icon">♜</span><span>DRIFTWOOD</span><b id="wood-count">0</b></div><div class="resource-chip"><span class="stone-icon">◆</span><span>STONE</span><b id="stone-count">0</b></div><div class="resource-chip"><span class="berry-icon">●</span><span>MOONBERRY</span><b id="berry-count">0</b></div></div>
+    <section class="bottom-center"><div class="movement-hint"><span>W A S D</span> MOVE <i></i><span>SHIFT</span> SPRINT <i></i><span>SPACE</span> JUMP</div><div class="hotbar"><button class="hot-slot selected" data-slot="0"><span>✦</span><small>1</small></button><button class="hot-slot" data-slot="1"><span>◈</span><small>2</small></button><button class="hot-slot" data-slot="2"><span>⌁</span><small>3</small></button><button class="hot-slot" data-slot="3"><span>⬡</span><small>4</small></button><button class="hot-slot" data-slot="4"><span>＋</span><small>5</small></button></div></section>
+    <section class="action-buttons"><button class="action-btn" id="jump-btn"><span>↑</span><small>JUMP</small></button><button class="action-btn" id="attack-btn"><span>⚔</span><small>ATTACK</small></button><button class="action-btn primary" id="interact-btn"><span>✧</span><small>INTERACT</small></button><button class="action-btn" id="inventory-btn"><span>▤</span><small>BAG</small></button></section>
+    <div class="mobile-stick" id="joystick"><div class="stick-ring"><i id="stick-knob"></i></div></div>
+    <div class="camera-hint">DRAG TO LOOK</div>
+    <div class="reticle">＋</div>
+    <div class="notification-stack" id="notifications"></div>
+    <div class="panel-backdrop" id="panel-backdrop"></div>
+    <section class="panel menu-panel" id="menu-panel"><button class="close-panel" data-close>×</button><div class="panel-eyebrow">THE SHARD ISLES</div><h1>Wildhaven</h1><p class="panel-subtitle">A new world, waiting to be found.</p><div class="menu-art"><div class="menu-sun"></div><div class="menu-island">⌁</div><span>EXPEDITION 01 · SUNWARD SHORE</span></div><div class="menu-buttons"><button class="wide-button gold" id="play-btn"><span>Continue exploring</span><b>→</b></button><button class="wide-button" id="new-game-btn"><span>Begin a new journey</span><b>＋</b></button><div class="split-buttons"><button id="load-btn">↻ &nbsp; Load expedition</button><button id="settings-btn">⚙ &nbsp; Settings</button></div></div><div class="menu-footer"><span>WILDS ARE BETTER SHARED</span><span>BUILD 0.1.0 · PROTOTYPE</span></div></section>
+    <section class="panel settings-panel" id="settings-panel"><button class="close-panel" data-close>×</button><div class="panel-eyebrow">MAKE YOURSELF AT HOME</div><h2>Settings</h2><div class="setting-row"><div><strong>Look sensitivity</strong><small>Adjust camera movement speed</small></div><input id="sensitivity" type="range" min="30" max="140" value="80"></div><div class="setting-row"><div><strong>Ambient sound</strong><small>Island atmosphere and music</small></div><button class="toggle on" id="sound-toggle">ON</button></div><div class="setting-row"><div><strong>Graphics quality</strong><small>Balanced for mobile devices</small></div><select id="quality-select"><option>Balanced</option><option>Performance</option><option>High</option></select></div><div class="panel-note">Your progress is saved automatically on this device.</div><button class="wide-button gold" data-close>Done <b>✓</b></button></section>
+    <section class="panel inventory-panel" id="inventory-panel"><button class="close-panel" data-close>×</button><div class="panel-eyebrow">WHAT YOU CARRY</div><h2>Field pack</h2><p class="panel-subtitle">A few essentials for a long day out.</p><div id="inventory-grid" class="inventory-grid"></div><div class="craft-section"><div class="panel-eyebrow">QUICK CRAFT</div><div class="craft-row"><div><strong>✧ Wayfarer shelter</strong><small>10 driftwood · 5 stone</small></div><button class="craft-btn" id="craft-shelter">CRAFT</button></div><div class="craft-row"><div><strong>⌘ Campfire</strong><small>5 driftwood · 3 stone</small></div><button class="craft-btn" id="craft-fire">CRAFT</button></div></div></section>
+    <section class="panel map-panel" id="map-panel"><button class="close-panel" data-close>×</button><div class="panel-eyebrow">UNCHARTED WATERS</div><h2>Shard Isles</h2><p class="panel-subtitle">A map grows as you wander.</p><div class="map-art" id="map-art"><div class="map-land"></div><div class="map-river"></div><span class="map-pin">✦<small>YOU</small></span><span class="map-label label-forest">MOSSWOOD</span><span class="map-label label-ridge">EMBER RIDGE</span><span class="map-label label-cove">SUNWARD COVE</span><span class="map-mark">⌂</span><span class="map-mark">✧</span></div><div class="map-legend"><span><i class="legend-you"></i> YOU ARE HERE</span><span><i class="legend-unknown"></i> YET TO DISCOVER</span></div></section>
+    <section class="panel creature-panel" id="creature-panel"><button class="close-panel" data-close>×</button><div class="panel-eyebrow">A NEW FRIEND?</div><h2 id="creature-title">Wild creature</h2><div class="creature-portrait" id="creature-portrait">✧</div><p class="creature-description" id="creature-description">This curious island spirit seems gentle. Offer it a moonberry and see what happens.</p><div class="creature-stats"><span>MOOD <b id="creature-mood">CURIOUS</b></span><span>TRUST <b id="creature-trust">0%</b></span></div><button class="wide-button gold" id="befriend-btn">Offer a moonberry <b>✦</b></button><button class="secondary-button" data-close>Maybe another time</button></section>
+    <section class="panel pause-panel" id="pause-panel"><button class="close-panel" data-close>×</button><div class="panel-eyebrow">TAKE A BREATH</div><h2>Paused</h2><p class="panel-subtitle">The island can wait.</p><button class="wide-button gold" data-close>Resume exploring <b>→</b></button><button class="wide-button" id="pause-save">Save progress <b>▣</b></button><button class="wide-button" id="pause-menu">Return to title <b>⌂</b></button></section>
+    <div class="loading-screen" id="loading"><div class="loading-emblem">✳</div><span>WILDHAVEN</span><small>PREPARING THE ISLAND...</small><i><b></b></i></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
