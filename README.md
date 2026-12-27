@@ -1,18 +1,32 @@
-# PlayGround
+# MONSTER ISLAND – SURVIVAL KINGDOM
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A playable, original browser-based 3D survival prototype built with Three.js. It runs directly from a static web server and is designed around touch-friendly mobile controls. No framework build step is required.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Play locally
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/pry998877665544-a11y/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/pry998877665544-a11y/PlayGround)
+```sh
+python3 -m http.server 3002
+```
 
-- 🎮 [Open the project](https://go.ondev.store/pry998877665544-a11y/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/pry998877665544-a11y/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/pry998877665544-a11y/PlayGround).
-- 🛠️ [Check build runs](https://github.com/pry998877665544-a11y/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/pry998877665544-a11y/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/pry998877665544-a11y).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+Open <http://localhost:3002>. Three.js is loaded from jsDelivr, so an internet connection is needed on first load. The prototype creates an explorable island with forest, river, beach, desert, highland and volcanic areas; gathering resources; three original befriendable creature types plus a boss; survival stats; crafting/building; day/night and weather; inventory, map, settings and local save/continue.
+
+### Controls
+
+- **WASD / arrow keys:** move; **Shift:** sprint; **Space:** jump
+- **E:** gather or befriend a nearby creature; **F:** attack
+- **I:** inventory and crafting; **C:** companions; **M:** map; **B:** build menu; **F5:** save
+- **Right mouse drag:** camera look
+- On touch screens use the left joystick, right-side jump/attack/interact/build buttons, and bottom quick bar.
+- Gather five wood and three stone to make a shelter. Berries can be gathered and offered twice to a nearby creature; eat them from the pack to restore hunger. Drink from the river/shore through the pack menu.
+
+## Android APK export
+
+This repository is currently a static web game, not a native Android/Gradle project. For an APK, wrap it with Capacitor:
+
+1. Install Node.js and Android Studio with Android SDK/platform tools.
+2. In a copy of this project, run `npm init -y` and `npm install @capacitor/core @capacitor/cli @capacitor/android`.
+3. Set the Capacitor `webDir` to a folder containing `index.html` and copy the game file there (include any local assets you add).
+4. Run `npx cap add android`, `npx cap sync android`, then `npx cap open android`.
+5. In Android Studio select **Build → Build Bundle(s) / APK(s) → Build APK(s)**. For a release, configure signing and use **Generate Signed Bundle / APK**.
+
+The current prototype's Three.js module is fetched from a CDN. For offline play, vendor the Three.js module into the app assets and update the import URL before building. Test performance and input on the target device; the scene is procedural and low-poly, with capped device pixel ratio and mobile-friendly resolution, but this prototype has not been profiled on Android hardware.
