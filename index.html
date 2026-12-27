@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101b1a" />
+  <title>Monster Island — Survival Kingdom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><strong>WILDHEART</strong><small>MONSTER ISLAND</small></div></div>
+      <div class="day-pill"><span class="sun-icon">☀</span><span id="day-label">DAY 01</span><i></i><span id="time-label">08:24</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="map-btn" aria-label="Map">⌖</button>
+        <button class="icon-btn" id="inventory-btn" aria-label="Inventory">▤</button>
+        <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+    <section class="status-panel glass">
+      <div class="player-chip"><div class="avatar">✦</div><div><b>ISLANDER</b><small>WAYFINDER · LV. 01</small></div></div>
+      <div class="stat"><div class="stat-head"><span>❤ VITALITY</span><b id="health-value">100</b></div><div class="meter"><i class="health-fill" id="health-fill"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>◒ NOURISHMENT</span><b id="hunger-value">94</b></div><div class="meter"><i class="food-fill" id="hunger-fill"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>⌁ HYDRATION</span><b id="thirst-value">88</b></div><div class="meter"><i class="water-fill" id="thirst-fill"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>ϟ STAMINA</span><b id="stamina-value">100</b></div><div class="meter"><i class="stamina-fill" id="stamina-fill"></i></div></div>
+    </section>
+    <div class="quest-card glass"><div class="quest-icon">✧</div><div><small>FIRST LIGHT · SURVIVAL</small><b id="quest-text">Gather 3 driftwood</b><div class="quest-progress"><i id="quest-progress"></i></div></div><span id="quest-count">0 / 3</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="interaction-prompt" id="interaction-prompt"></div>
+    <div class="companion-chip glass" id="companion-chip"><span class="companion-dot"></span><div><b>COMPANION</b><small id="companion-name">No companion yet</small></div><button id="companion-btn" title="Call companion">⌁</button></div>
+    <div class="quickbar glass"><button class="quick-slot active" data-item="berries"><span>◉</span><b id="berry-count">3</b><small>AMBERBERRY</small></button><button class="quick-slot" data-item="flask"><span>◌</span><b>1</b><small>WATER</small></button><button class="quick-slot" data-item="build"><span>⌂</span><b id="wood-count">0</b><small>BUILD</small></button><div class="quick-hint">1 — 3 TO SELECT</div></div>
+    <div class="controls-hint"><span>W A S D</span> Move <i>·</i> <span>SPACE</span> Jump <i>·</i> <span>E</span> Gather / bond <i>·</i> <span>F</span> Strike</div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+      <div class="mobile-right"><button id="mobile-interact" class="round-control">✧<small>USE</small></button><button id="mobile-attack" class="round-control attack-control">✦<small>STRIKE</small></button><button id="mobile-jump" class="round-control">↑<small>JUMP</small></button></div>
+    </div>
+    <div class="build-hint" id="build-hint">Choose a structure <button data-build="shelter">✦ Shelter <em>3 wood · 2 stone</em></button><button data-build="campfire">♨ Campfire <em>2 wood · 1 stone</em></button><button id="cancel-build">Cancel</button></div>
+    <div class="modal-layer" id="modal-layer">
+      <section class="menu-screen" id="main-menu">
+        <div class="menu-backdrop"></div><div class="menu-content">
+          <div class="eyebrow"><i></i> A NEW WORLD AWAITS <i></i></div>
+          <h1>MONSTER<br><span>ISLAND</span></h1>
+          <p class="menu-subtitle">SURVIVAL KINGDOM</p>
+          <p class="menu-copy">Beyond the mist, a wild kingdom calls.<br>Find your footing. Find your kin.</p>
+          <button class="primary-btn" id="play-btn"><span>BEGIN YOUR JOURNEY</span><b>→</b></button>
+          <div class="menu-secondary"><button id="menu-settings">SETTINGS</button><button id="load-btn">LOAD JOURNEY</button></div>
+          <div class="menu-note"><span>✦</span> YOUR ISLAND IS SAVED AUTOMATICALLY</div>
+          <div class="menu-version">EARLY ACCESS · ISLAND 01</div>
+        </div>
+        <div class="menu-creature">✧</div>
+      </section>
+      <section class="panel modal-panel hidden" id="settings-panel"><button class="close-btn">×</button><div class="eyebrow">MAKE IT YOURS</div><h2>Settings</h2><label class="setting-row"><span>Ambient sound <small>Island atmosphere</small></span><input id="sound-toggle" type="checkbox" checked></label><label class="setting-row"><span>Camera sensitivity <small>Look around speed</small></span><input id="sensitivity" type="range" min="1" max="10" value="5"></label><label class="setting-row"><span>Graphics <small>Optimized for mobile</small></span><select id="quality"><option>Balanced</option><option>Performance</option><option>High</option></select></label><button class="primary-btn compact close-settings">DONE <b>✓</b></button></section>
+      <section class="panel modal-panel hidden" id="inventory-panel"><button class="close-btn">×</button><div class="eyebrow">YOUR FIELD KIT</div><h2>Inventory</h2><div class="inventory-grid" id="inventory-grid"></div><div class="inventory-footer"><span id="creature-collection">CREATURES · 0 / 3</span><button id="eat-btn">EAT AMBERRY</button><button id="drink-btn">DRINK WATER</button></div></section>
+      <section class="panel modal-panel hidden" id="map-panel"><button class="close-btn">×</button><div class="eyebrow">CHARTED WATERS</div><h2>Whispering Isle</h2><div class="map-visual"><div class="map-land"><span class="map-label camp-label">✦ SHORE CAMP</span><span class="map-label forest-label">PINEVEIL GROVE</span><span class="map-label lake-label">MOONGLASS POOL</span><span class="map-label peak-label">OLD CROWN</span><div class="map-player">▲</div><span class="map-pin">♨</span></div><div class="map-legend"><span>▲ YOU</span><span>✧ CREATURE</span><span>♨ CAMP</span></div></div><p class="panel-note">The island is yours to discover. Markers reveal themselves as you explore.</p></section>
+      <section class="panel modal-panel hidden" id="pause-panel"><div class="eyebrow">REST A MOMENT</div><h2>Journey paused</h2><p class="panel-note">Your progress saves as you explore.</p><button class="primary-btn compact" id="resume-btn">CONTINUE <b>→</b></button><button class="text-action" id="save-btn">SAVE JOURNEY NOW</button><button class="text-action" id="return-menu-btn">RETURN TO TITLE</button></section>
+      <section class="panel modal-panel hidden" id="creature-panel"><div class="eyebrow">A WILD HEART</div><h2 id="creature-title">Meet a new friend</h2><div class="creature-emblem" id="creature-emblem">✧</div><p id="creature-description" class="panel-note"></p><button class="primary-btn compact" id="bond-btn">OFFER AN AMBERRY <b>✦</b></button><button class="text-action close-creature">MAYBE LATER</button></section>
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
