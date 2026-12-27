@@ -106,8 +106,8 @@ function updateInventory(){
   $('berry-count').textContent=player.berries;$('wood-count').textContent=player.wood;$('creature-collection').textContent=`CREATURES · ${player.companions.length} / 3`;
 }
 function updateUi(){
-  const set=(id,v)=>{$(id).textContent=Math.round(v);$(id+'-fill').style.width=clamp(v,0,100)+'%';};
-  set('health-value',player.hp);set('hunger-value',player.hunger);set('thirst-value',player.thirst);set('stamina-value',player.stamina);
+  const set=(id,fillId,v)=>{$(id).textContent=Math.round(v);$(fillId).style.width=clamp(v,0,100)+'%';};
+  set('health-value','health-fill',player.hp);set('hunger-value','hunger-fill',player.hunger);set('thirst-value','thirst-fill',player.thirst);set('stamina-value','stamina-fill',player.stamina);
   const hours=Math.floor(world.time)%24,mins=Math.floor((world.time%1)*60);
   $('day-label').textContent='DAY '+String(world.day).padStart(2,'0');$('time-label').textContent=String(hours).padStart(2,'0')+':'+String(mins).padStart(2,'0');
   const quest=Math.min(player.collected,3);$('quest-count').textContent=`${quest} / 3`;$('quest-progress').style.width=(quest/3*100)+'%';
