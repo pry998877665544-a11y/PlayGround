@@ -153,17 +153,18 @@ function jump(){if(world.paused||player.jumpY>0||player.stamina<8)return;player.
 function startJourney(load=false){world.started=true;world.paused=false;$('main-menu').classList.add('hidden');closePanels();if(load)loadGame();toast(load?'Welcome back':'Welcome to Whispering Isle');updateUi();}
 
 // Controls
-$('play-btn').addEventListener('click',()=>startJourney(false));$('load-btn').addEventListener('click',()=>{if(loadGame())startJourney(true);});
+$('play-btn').addEventListener('click',()=>startJourney(false));$('load-btn').addEventListener('click',()=>{if(loadGame())startJourney(false);});
 $('menu-settings').addEventListener('click',()=>openPanel('settings-panel'));$('settings-btn').addEventListener('click',()=>openPanel('settings-panel'));
 $('inventory-btn').addEventListener('click',()=>openPanel('inventory-panel'));$('map-btn').addEventListener('click',()=>openPanel('map-panel'));
 $('close-settings')?.addEventListener?.('click',()=>closePanels());document.querySelectorAll('.close-btn').forEach(b=>b.addEventListener('click',closePanels));document.querySelectorAll('.close-settings').forEach(b=>b.addEventListener('click',closePanels));
 $('return-menu-btn').addEventListener('click',()=>{$('main-menu').classList.remove('hidden');world.started=false;world.paused=true;});$('resume-btn').addEventListener('click',closePanels);$('save-btn').addEventListener('click',saveGame);
 $('bond-btn').addEventListener('click',bondCreature);document.querySelectorAll('.close-creature').forEach(b=>b.addEventListener('click',closePanels));
+document.querySelectorAll('[data-item]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-item]').forEach(s=>s.classList.remove('active'));b.classList.add('active');if(b.dataset.item==='berries')$('eat-btn').click();if(b.dataset.item==='flask')$('drink-btn').click();if(b.dataset.item==='build')$('build-hint').classList.add('show');}));
 $('eat-btn').addEventListener('click',()=>{if(player.berries>0){player.berries--;player.hunger=Math.min(100,player.hunger+18);player.hp=Math.min(100,player.hp+4);toast('Amberberry restored you');updateUi();saveGame();}else toast('No Amberberries');});
 $('drink-btn').addEventListener('click',()=>{player.thirst=Math.min(100,player.thirst+28);toast('Water restored your vigor');updateUi();saveGame();});
 $('mobile-interact').addEventListener('pointerdown',e=>{e.preventDefault();interact();});$('mobile-attack').addEventListener('pointerdown',e=>{e.preventDefault();attack();});$('mobile-jump').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
 
-window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'){if(world.started)openPanel('pause-panel');}if(e.code==='KeyE')interact();if(e.code==='KeyF')attack();if(e.code==='Space'){e.preventDefault();jump();}if(e.code.startsWith('Digit')){const n=Number(e.code.slice(-1));if(n===3){$('build-hint').classList.add('show');}}});window.addEventListener('keyup',e=>keys[e.code]=false);
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'){if(world.started)openPanel('pause-panel');}if(e.code==='KeyE')interact();if(e.code==='KeyF')attack();if(e.code==='Space'){e.preventDefault();jump();}if(e.code.startsWith('Digit')&&!e.repeat){const n=Number(e.code.slice(-1));if(n===1){document.querySelector('[data-item="berries"]')?.click();}if(n===2){$('drink-btn').click();}if(n===3){$('build-hint').classList.add('show');}}});window.addEventListener('keyup',e=>keys[e.code]=false);
 
 document.querySelectorAll('[data-build]').forEach(b=>b.addEventListener('click',()=>{world.buildMode=true;toast('Tap the island to place '+b.dataset.build);$('build-hint').classList.remove('show');world.pendingBuild=b.dataset.build;}));$('cancel-build').addEventListener('click',()=>{$('build-hint').classList.remove('show');world.buildMode=false;});
 canvas.addEventListener('pointerdown',e=>{if(world.buildMode){const rect=canvas.getBoundingClientRect(),ndc=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(ndc,camera);const point=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());if(point){buildStructure(world.pendingBuild,clamp(point.x,-38,38),clamp(point.z,-38,38));world.buildMode=false;}return;}if(e.pointerType==='mouse'&&e.button===0){canvas.setPointerCapture(e.pointerId);world.dragging=true;world.lastX=e.clientX;world.lastY=e.clientY;}});
@@ -191,14 +192,18 @@ function updateCreatures(dt){for(const c of world.creatures){const m=c.mesh,mx=c
 
 function updateNearby(){world.nearby=null;let best=3.2;for(const r of world.resources){if(!r.taken){const d=dist2(player.pos,r);if(d<best){world.nearby={resource:r};best=d;}}}if(!world.nearby)for(const c of world.creatures){const d=dist2(player.pos,c.mesh.position);if(d<2.5){world.nearby={creature:c};break;}}const prompt=$('interaction-prompt');if(world.nearby?.resource){const r=world.nearby.resource;prompt.textContent=`E  Gather ${r.kind==='berry'?'Amberberries':r.kind==='wood'?'driftwood':r.kind==='stone'?'stone':'Moonshard'}`;prompt.classList.add('show');}else if(world.nearby?.creature){const c=world.nearby.creature;prompt.textContent=`E  Meet ${species[c.type].name}`;prompt.classList.add('show');}else prompt.classList.remove('show');}
 
+function updateMapPlayer(){const marker=document.querySelector('.map-player');if(!marker)return;const x=50+clamp(player.pos.x,-48,48)/96*80,z=50+clamp(player.pos.z,-48,48)/96*80;marker.style.left=clamp(x,8,92)+'%';marker.style.top=clamp(z,8,92)+'%';}
+
 let lastFrame=performance.now();
 function animate(now=performance.now()){requestAnimationFrame(animate);const dt=Math.min(.033,Math.max(.001,(now-lastFrame)/1000));lastFrame=now;world.clock+=dt;if(!world.paused){world.time+=dt*.035;if(world.time>=24){world.time-=24;world.day++;}player.hunger=Math.max(0,player.hunger-dt*.055);player.thirst=Math.max(0,player.thirst-dt*.08);if(player.hunger<=0||player.thirst<=0)player.hp=Math.max(0,player.hp-dt*.3);if(player.hp<=0){player.hp=100;player.pos.set(0,height(0,7),7);toast('The island brought you back');}
-  updateMovement(dt);updateCreatures(dt);updateNearby();attackCooldown=Math.max(0,attackCooldown-dt);}
+  updateMovement(dt);updateCreatures(dt);updateNearby();updateMapPlayer();attackCooldown=Math.max(0,attackCooldown-dt);}
   const target=world.player.position.clone();const dist=7.2;camera.position.set(target.x-Math.sin(cameraYaw)*dist*Math.cos(cameraPitch),target.y+4.2+cameraPitch*4,target.z-Math.cos(cameraYaw)*dist*Math.cos(cameraPitch));camera.lookAt(target.x,target.y+1.25,target.z);
   if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show');}
   renderer.render(scene,camera);}
 
 window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});
+$('quality').addEventListener('change',()=>{const quality=$('quality').value,performanceMode=quality==='Performance';renderer.setPixelRatio(performanceMode?1:Math.min(devicePixelRatio,quality==='High'?2:1.5));renderer.shadowMap.enabled=!performanceMode;sun.castShadow=!performanceMode;toast(performanceMode?'Performance mode enabled':'Graphics updated');});
+$('sound-toggle').addEventListener('change',()=>toast($('sound-toggle').checked?'Island ambience on':'Island ambience off'));
 setInterval(()=>{if(world.started&&!world.paused)saveGame();},30000);
 setInterval(updateUi,500);
 updateUi();animate();
